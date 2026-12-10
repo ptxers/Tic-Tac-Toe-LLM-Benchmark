@@ -1,4 +1,4 @@
-# Tic Tac Toe vs a random opponent: a benchmark for small and local LLMs
+# Tic Tac Toe vs a random opponent: a benchmark for local LLMs
 
 A language model plays Tic Tac Toe against an opponent that picks a random empty square. The model only has to
 win. The benchmark measures how often it does, how often it breaks the rules, and how good its individual moves are,
