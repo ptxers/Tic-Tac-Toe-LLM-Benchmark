@@ -14,9 +14,7 @@ Everything here is plain Python 3 (standard library only) talking to a local [ll
 - [Make the benchmark bigger or smaller](#make-the-benchmark-bigger-or-smaller)
 - [Benchmark your own model](#benchmark-your-own-model)
 - [Turn the raw logs into a results file](#turn-the-raw-logs-into-a-results-file)
-- [Results snapshot (December 2026)](#results-snapshot-december-2026)
 - [Reading the numbers honestly](#reading-the-numbers-honestly)
-- [Faithfulness notes](#faithfulness-notes)
 
 ## How the benchmark works
 
