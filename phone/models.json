@@ -1,0 +1,179 @@
+[
+ {
+  "id": "lfm25-2.6b",
+  "name": "LFM2.5 2.6B",
+  "source": "LiquidAI/LFM2.5-2.6B",
+  "gguf_repo": "LiquidAI/LFM2.5-2.6B-GGUF",
+  "file": "LFM2.5-2.6B-Q4_K_M.gguf",
+  "quant": "Q4_K_M",
+  "style": "tags"
+ },
+ {
+  "id": "qwen35-2b",
+  "name": "Qwen3.5 2B",
+  "source": "Qwen/Qwen3.5-2B",
+  "gguf_repo": "unsloth/Qwen3.5-2B-GGUF",
+  "file": "Qwen3.5-2B-Q4_K_M.gguf",
+  "quant": "Q4_K_M",
+  "style": "tags"
+ },
+ {
+  "id": "qwen3-4b-2507",
+  "name": "Qwen3 4B Instruct 2507",
+  "source": "Qwen/Qwen3-4B-Instruct-2507",
+  "gguf_repo": "unsloth/Qwen3-4B-Instruct-2507-GGUF",
+  "file": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "quant": "Q4_K_M",
+  "style": "prompt"
+ },
+ {
+  "id": "phi4-mini",
+  "name": "Phi-4 mini",
+  "source": "microsoft/Phi-4-mini-instruct",
+  "gguf_repo": "unsloth/Phi-4-mini-instruct-GGUF",
+  "file": "Phi-4-mini-instruct-Q4_K_M.gguf",
+  "quant": "Q4_K_M",
+  "style": "prompt"
+ },
+ {
+  "id": "spark-x26-4b",
+  "name": "Spark X2.6 4B",
+  "source": "XHToken/Spark-X2.6-4B-GGUF",
+  "gguf_repo": "mradermacher/Spark-X2.6-4B-GGUF",
+  "file": "Spark-X2.6-4B.Q4_K_M.gguf",
+  "quant": "Q4_K_M",
+  "style": "spark",
+  "server_flags": [
+   "--no-jinja",
+   "--chat-template",
+   "chatml"
+  ]
+ },
+ {
+  "id": "spark-x26-4b-unc",
+  "name": "Spark X2.6 4B uncensored",
+  "source": "electroglyph/Spark-X2.6-4B-uncensored",
+  "gguf_repo": "mradermacher/Spark-X2.6-4B-uncensored-GGUF",
+  "file": "Spark-X2.6-4B-uncensored.Q4_K_M.gguf",
+  "quant": "Q4_K_M",
+  "style": "spark",
+  "server_flags": [
+   "--no-jinja",
+   "--chat-template",
+   "chatml"
+  ]
+ },
+ {
+  "id": "qwen35-4b",
+  "name": "Qwen3.5 4B",
+  "source": "Qwen/Qwen3.5-4B",
+  "gguf_repo": "unsloth/Qwen3.5-4B-GGUF",
+  "file": "Qwen3.5-4B-Q4_K_M.gguf",
+  "quant": "Q4_K_M",
+  "style": "tags"
+ },
+ {
+  "id": "dr-tulu2-4b",
+  "name": "DR Tulu 2 4B",
+  "source": "allenai/DR-Tulu2-4B",
+  "gguf_repo": "bartowski/allenai_DR-Tulu2-4B-GGUF",
+  "file": "allenai_DR-Tulu2-4B-Q4_K_M.gguf",
+  "quant": "Q4_K_M",
+  "style": "tags"
+ },
+ {
+  "id": "dsv4pro-heretic-4b",
+  "name": "DeepSeek-V4-Pro Qwen3.5 4B heretic",
+  "source": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic-GGUF",
+  "gguf_repo": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic-GGUF",
+  "file": "DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic.Q4_K_M.gguf",
+  "quant": "Q4_K_M",
+  "style": "tags"
+ },
+ {
+  "id": "ah-mechanic-4b",
+  "name": "AH-Mechanic 1 4B",
+  "source": "ahtx/AH-Mechanic-1-4B",
+  "gguf_repo": "ahtx/AH-Mechanic-1-4B",
+  "file": "AH-Mechanic-1-4B-Q4_K_M.gguf",
+  "quant": "Q4_K_M",
+  "style": "tags"
+ },
+ {
+  "id": "lumi-4b",
+  "name": "Lumi 4B",
+  "source": "ceia-research/lumi-4b",
+  "gguf_repo": "HyperScale/lumi-4b-GGUF",
+  "file": "lumi-4b-Q4_K_M.gguf",
+  "quant": "Q4_K_M",
+  "style": "tags"
+ },
+ {
+  "id": "nemotron35-bolt-e4b",
+  "name": "Nemotron 3.5 Bolt E4B",
+  "source": "unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
+  "gguf_repo": "bartowski/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
+  "file": "NVIDIA-Nemotron-3.5-Bolt-E4B-IQ2_M.gguf",
+  "quant": "IQ2_M",
+  "style": "gemma"
+ },
+ {
+  "id": "r1-distill-1.5b",
+  "name": "DeepSeek R1 Distill Qwen 1.5B",
+  "source": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "gguf_repo": "unsloth/DeepSeek-R1-Distill-Qwen-1.5B-GGUF",
+  "file": "DeepSeek-R1-Distill-Qwen-1.5B-Q4_K_M.gguf",
+  "quant": "Q4_K_M",
+  "style": "tags"
+ },
+ {
+  "id": "dory-4b",
+  "name": "Nemotron Labs Dory 1.0 4B",
+  "source": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-GGUF",
+  "gguf_repo": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-GGUF",
+  "file": "NVIDIA-Nemotron-Labs-Dory1.0-4B-Q5_K_M.gguf",
+  "quant": "Q5_K_M",
+  "style": "tags",
+  "bin": "forks/dory/build/bin",
+  "fork": "https://github.com/brianchmielNV/llama.cpp.git",
+  "fork_ref": "98a74c97ea09ac72f6ceda1559808fc0a2f447ce"
+ },
+ {
+  "id": "dhir-5b",
+  "name": "Dhir 5B-A1.7B",
+  "source": "zenteiq-ai/Dhir-5B-A1.7B-GGUF",
+  "gguf_repo": "zenteiq-ai/Dhir-5B-A1.7B-GGUF",
+  "file": "Dhir-5B-A1.7B-Q4_0-imat-pure.gguf",
+  "quant": "Q4_0 imat",
+  "style": "prompt",
+  "bin": "forks/dhir/build/bin",
+  "fork": "https://github.com/zenteiq-research/llama.cpp.git",
+  "fork_ref": "dhir-support"
+ },
+ {
+  "id": "nanbeige43-3b",
+  "name": "Nanbeige 4.3 3B",
+  "source": "Nanbeige/Nanbeige4.3-3B",
+  "gguf_repo": "Nanbeige/Nanbeige4.3-3B-GGUF",
+  "file": "Nanbeige4.3-3B-Q4_K_M.gguf",
+  "quant": "Q4_K_M",
+  "style": "tags"
+ },
+ {
+  "id": "llama3-8b-q3",
+  "name": "Meta Llama 3 8B Instruct",
+  "source": "meta-llama/Meta-Llama-3-8B-Instruct",
+  "gguf_repo": "bartowski/Meta-Llama-3-8B-Instruct-GGUF",
+  "file": "Meta-Llama-3-8B-Instruct-Q3_K_M.gguf",
+  "quant": "Q3_K_M",
+  "style": "prompt",
+  "server_flags": [
+   "-fa",
+   "on",
+   "-ctk",
+   "q8_0",
+   "-ctv",
+   "q8_0"
+  ]
+ }
+]

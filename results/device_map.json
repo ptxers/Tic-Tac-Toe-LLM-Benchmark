@@ -1,0 +1,5 @@
+{
+ "_comment": "Per-model device override for the desktop results directory; models not listed use the directory's default device (the M40).",
+ "llama3-8b-q3": "NVIDIA GTX 1080 Ti 11GB (desktop PC)",
+ "ternary-bonsai-2.5-27b": "NVIDIA Tesla M40 24GB + GTX 1080 Ti 11GB visible (desktop PC, run not pinned to one GPU)"
+}

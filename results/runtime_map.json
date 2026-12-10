@@ -1,0 +1,6 @@
+{
+ "_comment": "Runtime (llama.cpp build) to print for runs whose meta.json has no build id. A model id wins over a device name.",
+ "OnePlus Nord N10 5G phone (6 GB RAM, CPU only, Termux)": "llama.cpp cda9b4113c (built in Termux, 2026-12-01)",
+ "dory-4b": "NVIDIA llama.cpp fork 98a74c97ea",
+ "dhir-5b": "zenteiq-research llama.cpp fork (branch dhir-support)"
+}

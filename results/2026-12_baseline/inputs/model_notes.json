@@ -1,0 +1,47 @@
+{
+ "r1-distill-1.5b": {
+  "note": "Direct (no-thinking) runs are invalid: 70 of 72 replies were the same canned refusal, so the direct setting is flagged valid=no.",
+  "invalid": [
+   "direct"
+  ]
+ },
+ "dory-4b": {
+  "note": "Needs NVIDIA's llama.cpp fork. On the phone the model did not fit fully in RAM (partly swapped) and the 4096-token stage crashed the phone, so think4096 and nofail_think4096 were run on the Tesla M40 with the same fork, commit and GGUF."
+ },
+ "dhir-5b": {
+  "note": "Needs a third-party llama.cpp fork (zenteiq-research, branch dhir-support)."
+ },
+ "spark-x26-4b": {
+  "note": "Prompt template transcribed by hand from the GGUF metadata because the server crashed on the built-in one (see Agent.spark_prompt in bench/ttt.py)."
+ },
+ "spark-x26-4b-unc": {
+  "note": "Substitute for the '-experimental' repo. Prompt template transcribed by hand, as for spark-x26-4b."
+ },
+ "nemotron35-bolt-e4b": {
+  "note": "IQ2_M: much heavier compression than the Q4 models, so its score reflects quantization as well as the model."
+ },
+ "muse-glimmer-30b": {
+  "note": "UD-IQ2_XXS: the smallest quant of the ladder, chosen because only about 13 GB of the GPU was free. Reasoning strength set to low through a system line."
+ },
+ "ternary-bonsai-2.5-27b": {
+  "note": "Ternary Q2_0 weights. Reasoning effort medium (the lowest the model supports). The run was not pinned to a single GPU."
+ },
+ "inkling-2-mini": {
+  "note": "Looped MoE model; minimum reasoning effort does not fully disable thinking, so direct mode can forfeit."
+ },
+ "qwen4-35b-a3b": {
+  "note": "MoE weights too large for the GPU: experts spilled into system RAM (llama.cpp --fit)."
+ },
+ "llama3-8b-q3": {
+  "note": "Q3_K_M: the quant that fits the phone; the same file was used on the PC. Style 'prompt' (no native thinking). KV cache quantized to q8_0."
+ },
+ "nemotron-cascade-14b": {
+  "note": "imatrix GGUF (mradermacher i1-Q4_K_M). Thinking-only model: direct mode mostly forfeits."
+ },
+ "solar-10.7b": {
+  "note": "GGUF has no chat template, so the SOLAR instruction format in pc/solar.jinja was used."
+ },
+ "nanbeige43-3b": {
+  "note": "Run split across devices: direct and 256-token stages on the phone; remaining stages on the PC (see device column)."
+ }
+}

@@ -1,0 +1,403 @@
+[
+ {
+  "id": "solar-10.7b",
+  "name": "SOLAR 10.7B Instruct v1.0",
+  "source": "upstage/SOLAR-10.7B-Instruct-v1.0",
+  "gguf_repo": "QuantFactory/SOLAR-10.7B-Instruct-v1.0-GGUF",
+  "file": "SOLAR-10.7B-Instruct-v1.0.Q4_K_M.gguf",
+  "quant": "Q4_K_M",
+  "style": "prompt",
+  "template_file": "solar.jinja"
+ },
+ {
+  "id": "minicpm5-15b-a2.5b",
+  "name": "MiniCPM5 15B-A2.5B (MoE)",
+  "source": "openbmb/MiniCPM5-15B-A2.5B",
+  "gguf_repo": "bartowski/MiniCPM5-15B-A2.5B-GGUF",
+  "file": "MiniCPM5-15B-A2.5B-Q4_K_M.gguf",
+  "quant": "Q4_K_M",
+  "style": "auto"
+ },
+ {
+  "id": "cadence-9b",
+  "name": "Cadence 9B (Qwen3.5-9B fine-tune)",
+  "source": "abhisheke203/cadence-9b",
+  "convert_from": "abhisheke203/cadence-9b",
+  "file": "cadence-9b-Q4_K_M.gguf",
+  "quant": "Q4_K_M",
+  "style": "auto"
+ },
+ {
+  "id": "muse-glimmer-30b",
+  "name": "Muse Glimmer 30B (dense)",
+  "source": "meta-models/Muse-Glimmer-30B",
+  "gguf_repo": "unsloth/Muse-Glimmer-30B-GGUF",
+  "quants": [
+   "UD-Q4_K_XL",
+   "UD-Q3_K_XL",
+   "UD-IQ3_XXS",
+   "UD-IQ2_M",
+   "UD-IQ2_XXS"
+  ],
+  "offload": "none",
+  "style": "auto",
+  "system_extra": "Reasoning strength: low",
+  "phases": [
+   "direct",
+   "think256",
+   "think4096",
+   "nofail",
+   "nofail256"
+  ],
+  "note": "Dense 30B: must fit in VRAM. Best on the M40 (about 16 GB at Q4_K_XL). Thinking depth is set by a system line, so the lowest level is used."
+ },
+ {
+  "id": "inkling-2-mini",
+  "name": "Inkling 2 Mini (looped MoE, 26B-A3.4B)",
+  "source": "thinkingmachines/Inkling-2-Mini",
+  "gguf_repo": "unsloth/Inkling-2-Mini-GGUF",
+  "quants": [
+   "UD-Q4_K_M",
+   "UD-IQ4_XS",
+   "UD-Q3_K_XL",
+   "UD-IQ3_XXS",
+   "UD-Q2_K_XL"
+  ],
+  "offload": "moe",
+  "style": "auto",
+  "phases": [
+   "direct",
+   "think256",
+   "think4096",
+   "nofail",
+   "nofail256"
+  ],
+  "note": "Looped model (middle 12 layers run 3x). The card says minimum reasoning effort does not fully disable thinking, so direct-mode forfeits are possible; check with --probe."
+ },
+ {
+  "id": "qwen4-35b-a3b",
+  "name": "Qwen4 35B-A3B (MoE, 56B incl. n-gram embeddings)",
+  "source": "Qwen/Qwen4-35B-A3B",
+  "gguf_repo": "unsloth/Qwen4-35B-A3B-GGUF",
+  "quants": [
+   "UD-Q4_K_M",
+   "UD-IQ4_XS",
+   "UD-Q3_K_XL",
+   "UD-IQ3_XXS",
+   "UD-Q2_K_XL",
+   "UD-IQ2_XXS"
+  ],
+  "offload": "moe",
+  "style": "auto",
+  "phases": [
+   "direct",
+   "think256",
+   "think4096",
+   "nofail",
+   "nofail256"
+  ],
+  "note": "Files are 21 to 36 GB, so experts spill into system RAM (llama.cpp --fit). Thinking is controlled with enable_thinking / reasoning_effort."
+ },
+ {
+  "id": "ternary-bonsai-2.5-27b",
+  "name": "Ternary Bonsai 2.5 27B (Qwen3.8 base, ternary)",
+  "source": "prism-ml/Ternary-Bonsai-2.5-27B",
+  "gguf_repo": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+  "quants": [
+   "Q2_0"
+  ],
+  "offload": "none",
+  "style": "auto",
+  "effort": "medium",
+  "phases": [
+   "direct",
+   "think256",
+   "think4096",
+   "nofail",
+   "nofail256"
+  ],
+  "kv_reserve_gb": 2.2,
+  "note": "Q2_0 (about 7.3 GB) runs on stock llama.cpp b11556 or newer; the smaller PTQ1_0 needs the PrismML fork. Lowest supported reasoning effort is medium."
+ },
+ {
+  "id": "llama3-8b-q3",
+  "name": "Meta Llama 3 8B Instruct",
+  "source": "meta-llama/Meta-Llama-3-8B-Instruct",
+  "gguf_repo": "bartowski/Meta-Llama-3-8B-Instruct-GGUF",
+  "file": "Meta-Llama-3-8B-Instruct-Q3_K_M.gguf",
+  "quant": "Q3_K_M",
+  "style": "prompt",
+  "optional": true,
+  "note": "Same GGUF and quant as the phone queue (Q3_K_M, chosen to fit the phone). One quant for this model on every machine."
+ },
+ {
+  "id": "lfm25-2.6b",
+  "name": "LFM2.5 2.6B",
+  "source": "LiquidAI/LFM2.5-2.6B",
+  "gguf_repo": "LiquidAI/LFM2.5-2.6B-GGUF",
+  "file": "LFM2.5-2.6B-Q4_K_M.gguf",
+  "quant": "Q4_K_M",
+  "style": "tags",
+  "phases": [
+   "nofail4096"
+  ],
+  "group": "phone_4096",
+  "note": "Moved from the phone queue: same GGUF and quant, no-forfeit thinking at 4096 tokens, 4 state games.",
+  "optional": true
+ },
+ {
+  "id": "qwen35-2b",
+  "name": "Qwen3.5 2B",
+  "source": "Qwen/Qwen3.5-2B",
+  "gguf_repo": "unsloth/Qwen3.5-2B-GGUF",
+  "file": "Qwen3.5-2B-Q4_K_M.gguf",
+  "quant": "Q4_K_M",
+  "style": "tags",
+  "phases": [
+   "nofail4096"
+  ],
+  "group": "phone_4096",
+  "note": "Moved from the phone queue: same GGUF and quant, no-forfeit thinking at 4096 tokens, 4 state games.",
+  "optional": true
+ },
+ {
+  "id": "r1-distill-1.5b",
+  "name": "DeepSeek R1 Distill Qwen 1.5B",
+  "source": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "gguf_repo": "unsloth/DeepSeek-R1-Distill-Qwen-1.5B-GGUF",
+  "file": "DeepSeek-R1-Distill-Qwen-1.5B-Q4_K_M.gguf",
+  "quant": "Q4_K_M",
+  "style": "tags",
+  "phases": [
+   "nofail4096"
+  ],
+  "group": "phone_4096",
+  "note": "Moved from the phone queue: same GGUF and quant, no-forfeit thinking at 4096 tokens, 4 state games.",
+  "optional": true
+ },
+ {
+  "id": "qwen3-4b-2507",
+  "name": "Qwen3 4B Instruct 2507",
+  "source": "Qwen/Qwen3-4B-Instruct-2507",
+  "gguf_repo": "unsloth/Qwen3-4B-Instruct-2507-GGUF",
+  "file": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "quant": "Q4_K_M",
+  "style": "prompt",
+  "phases": [
+   "nofail4096"
+  ],
+  "group": "phone_4096",
+  "note": "Moved from the phone queue: same GGUF and quant, no-forfeit thinking at 4096 tokens, 4 state games.",
+  "optional": true
+ },
+ {
+  "id": "phi4-mini",
+  "name": "Phi-4 mini",
+  "source": "microsoft/Phi-4-mini-instruct",
+  "gguf_repo": "unsloth/Phi-4-mini-instruct-GGUF",
+  "file": "Phi-4-mini-instruct-Q4_K_M.gguf",
+  "quant": "Q4_K_M",
+  "style": "prompt",
+  "phases": [
+   "nofail4096"
+  ],
+  "group": "phone_4096",
+  "note": "Moved from the phone queue: same GGUF and quant, no-forfeit thinking at 4096 tokens, 4 state games.",
+  "optional": true
+ },
+ {
+  "id": "qwen35-4b",
+  "name": "Qwen3.5 4B",
+  "source": "Qwen/Qwen3.5-4B",
+  "gguf_repo": "unsloth/Qwen3.5-4B-GGUF",
+  "file": "Qwen3.5-4B-Q4_K_M.gguf",
+  "quant": "Q4_K_M",
+  "style": "tags",
+  "phases": [
+   "nofail4096"
+  ],
+  "group": "phone_4096",
+  "note": "Moved from the phone queue: same GGUF and quant, no-forfeit thinking at 4096 tokens, 4 state games.",
+  "optional": true
+ },
+ {
+  "id": "dr-tulu2-4b",
+  "name": "DR Tulu 2 4B",
+  "source": "allenai/DR-Tulu2-4B",
+  "gguf_repo": "bartowski/allenai_DR-Tulu2-4B-GGUF",
+  "file": "allenai_DR-Tulu2-4B-Q4_K_M.gguf",
+  "quant": "Q4_K_M",
+  "style": "tags",
+  "phases": [
+   "nofail4096"
+  ],
+  "group": "phone_4096",
+  "note": "Moved from the phone queue: same GGUF and quant, no-forfeit thinking at 4096 tokens, 4 state games.",
+  "optional": true
+ },
+ {
+  "id": "dsv4pro-heretic-4b",
+  "name": "DeepSeek-V4-Pro Qwen3.5 4B heretic",
+  "source": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic-GGUF",
+  "gguf_repo": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic-GGUF",
+  "file": "DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic.Q4_K_M.gguf",
+  "quant": "Q4_K_M",
+  "style": "tags",
+  "phases": [
+   "nofail4096"
+  ],
+  "group": "phone_4096",
+  "note": "Moved from the phone queue: same GGUF and quant, no-forfeit thinking at 4096 tokens, 4 state games.",
+  "optional": true
+ },
+ {
+  "id": "ah-mechanic-4b",
+  "name": "AH-Mechanic 1 4B",
+  "source": "ahtx/AH-Mechanic-1-4B",
+  "gguf_repo": "ahtx/AH-Mechanic-1-4B",
+  "file": "AH-Mechanic-1-4B-Q4_K_M.gguf",
+  "quant": "Q4_K_M",
+  "style": "tags",
+  "phases": [
+   "nofail4096"
+  ],
+  "group": "phone_4096",
+  "note": "Moved from the phone queue: same GGUF and quant, no-forfeit thinking at 4096 tokens, 4 state games.",
+  "optional": true
+ },
+ {
+  "id": "spark-x26-4b",
+  "name": "Spark X2.6 4B",
+  "source": "XHToken/Spark-X2.6-4B-GGUF",
+  "gguf_repo": "mradermacher/Spark-X2.6-4B-GGUF",
+  "file": "Spark-X2.6-4B.Q4_K_M.gguf",
+  "quant": "Q4_K_M",
+  "style": "spark",
+  "server_flags": [
+   "--no-jinja",
+   "--chat-template",
+   "chatml"
+  ],
+  "phases": [
+   "nofail4096"
+  ],
+  "group": "phone_4096",
+  "note": "Moved from the phone queue: same GGUF and quant, no-forfeit thinking at 4096 tokens, 4 state games.",
+  "optional": true
+ },
+ {
+  "id": "spark-x26-4b-unc",
+  "name": "Spark X2.6 4B uncensored",
+  "source": "electroglyph/Spark-X2.6-4B-uncensored",
+  "gguf_repo": "mradermacher/Spark-X2.6-4B-uncensored-GGUF",
+  "file": "Spark-X2.6-4B-uncensored.Q4_K_M.gguf",
+  "quant": "Q4_K_M",
+  "style": "spark",
+  "server_flags": [
+   "--no-jinja",
+   "--chat-template",
+   "chatml"
+  ],
+  "phases": [
+   "nofail4096"
+  ],
+  "group": "phone_4096",
+  "note": "Moved from the phone queue: same GGUF and quant, no-forfeit thinking at 4096 tokens, 4 state games.",
+  "optional": true
+ },
+ {
+  "id": "lumi-4b",
+  "name": "Lumi 4B",
+  "source": "ceia-research/lumi-4b",
+  "gguf_repo": "HyperScale/lumi-4b-GGUF",
+  "file": "lumi-4b-Q4_K_M.gguf",
+  "quant": "Q4_K_M",
+  "style": "tags",
+  "phases": [
+   "nofail4096"
+  ],
+  "group": "phone_4096",
+  "note": "Moved from the phone queue: same GGUF and quant, no-forfeit thinking at 4096 tokens, 4 state games.",
+  "optional": true
+ },
+ {
+  "id": "nemotron35-bolt-e4b",
+  "name": "Nemotron 3.5 Bolt E4B",
+  "source": "unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
+  "gguf_repo": "bartowski/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
+  "file": "NVIDIA-Nemotron-3.5-Bolt-E4B-IQ2_M.gguf",
+  "quant": "IQ2_M",
+  "style": "gemma",
+  "phases": [
+   "nofail4096"
+  ],
+  "group": "phone_4096",
+  "note": "Moved from the phone queue: same GGUF and quant, no-forfeit thinking at 4096 tokens, 4 state games.",
+  "optional": true
+ },
+ {
+  "id": "nemotron-cascade-14b",
+  "name": "Nemotron Cascade 14B Thinking (imatrix)",
+  "source": "nvidia/Nemotron-Cascade-14B-Thinking",
+  "gguf_repo": "mradermacher/Nemotron-Cascade-14B-Thinking-i1-GGUF",
+  "quants": [
+   "i1-Q4_K_M",
+   "i1-IQ4_XS",
+   "i1-IQ3_M",
+   "i1-IQ3_XS",
+   "i1-IQ3_XXS"
+  ],
+  "offload": "none",
+  "style": "auto",
+  "phases": [
+   "direct",
+   "think256",
+   "think4096",
+   "nofail",
+   "nofail256"
+  ],
+  "note": "Qwen3-based 14B reasoning model, dense. Q4_K_M (9.1 GB) fits the M40; on an 11 GB GPU with desktop apps open the ladder usually drops to IQ3_M. Direct mode will likely forfeit (thinking-only)."
+ },
+ {
+  "id": "lfm3-1.7b",
+  "name": "LiquidAI LFM3 1.7B",
+  "source": "LiquidAI/LFM3-1.7B",
+  "gguf_repo": "LiquidAI/LFM3-1.7B-GGUF",
+  "quants": [
+   "Q4_K_M"
+  ],
+  "offload": "none",
+  "style": "auto",
+  "optional": true,
+  "phases": [
+   "direct",
+   "think256",
+   "think4096",
+   "nofail",
+   "nofail256",
+   "nofail4096"
+  ],
+  "note": "Small (1.1 GB at Q4_K_M, same quant as the other small models). Needs llama.cpp b11960 or newer (arch lfm3), so it runs on the PC's master build. Full protocol including nofail4096."
+ },
+ {
+  "id": "nanbeige43-3b",
+  "name": "Nanbeige 4.3 3B",
+  "source": "Nanbeige/Nanbeige4.3-3B",
+  "gguf_repo": "Nanbeige/Nanbeige4.3-3B-GGUF",
+  "quants": [
+   "Q4_K_M"
+  ],
+  "offload": "none",
+  "style": "auto",
+  "optional": true,
+  "phases": [
+   "direct",
+   "think256",
+   "think4096",
+   "nofail",
+   "nofail256",
+   "nofail4096"
+  ],
+  "note": "3B, 2.8 GB at Q4_K_M, same quant as the phone queue would use. Full protocol."
+ }
+]

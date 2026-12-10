@@ -1,0 +1,8 @@
+{
+  "_comment": "The benchmark's size. Change one number to rescale everything: TTT_SCALE=0.5 (or --scale 0.5) halves every game count, 2 doubles them. Edit the numbers below to change one count only. Games are numbered 0, 1, 2, ... with fixed seeds and seats, so a smaller run is a prefix of a bigger one and a bigger run just adds games.",
+  "games": 12,
+  "think_decisive": {"256": 6, "4096": 4},
+  "think_conds": {"256": ["state", "history"], "4096": ["state"]},
+  "nofail_think_games": {"256": 6, "4096": 4},
+  "think_temperature": 0.6
+}
